@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jeedom specific
+resources/daemon/venv/
+resources/dependance/*.log
+*.pid
+*.log
+
+# Temp files
+*.tmp
+*.bak
+*.orig

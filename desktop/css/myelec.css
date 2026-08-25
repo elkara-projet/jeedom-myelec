@@ -1,0 +1,535 @@
+/* ============================================================
+   MyElec Tesla Widget — Jeedom Dashboard
+   Pure black, geometric sans-serif, floating islands, glow effects
+   Target: 1024x768 / 1920x1080 landscape tablet
+   ============================================================ */
+
+/* --- Reset (scoped to widget) --- */
+.myelec-tesla *,
+.myelec-tesla *::before,
+.myelec-tesla *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* --- Design Tokens --- */
+.myelec-tesla {
+  --bg-pure:        #000000;
+  --bg-surface:     #0a0a0a;
+  --bg-elevated:    #111111;
+  --bg-hover:       #1a1a1a;
+
+  --text-primary:   #ffffff;
+  --text-secondary: #666666;
+  --text-tertiary:  #444444;
+  --text-ghost:     #333333;
+
+  --hc-color:       #00d4ff;
+  --hc-glow:        rgba(0, 212, 255, 0.15);
+  --hc-glow-strong: rgba(0, 212, 255, 0.3);
+  --hc-pill-bg:     rgba(0, 212, 255, 0.08);
+  --hc-pill-border: rgba(0, 212, 255, 0.25);
+
+  --hp-color:       #ff9500;
+  --hp-glow:        rgba(255, 149, 0, 0.15);
+  --hp-glow-strong: rgba(255, 149, 0, 0.3);
+  --hp-pill-bg:     rgba(255, 149, 0, 0.08);
+  --hp-pill-border: rgba(255, 149, 0, 0.25);
+
+  --success:        #00ff88;
+  --success-glow:   rgba(0, 255, 136, 0.15);
+  --danger:         #ff3b30;
+  --danger-glow:    rgba(255, 59, 48, 0.15);
+
+  --sp-2:  2px;  --sp-4:  4px;  --sp-8:  8px;
+  --sp-12: 12px; --sp-16: 16px; --sp-20: 20px;
+  --sp-24: 24px; --sp-32: 32px; --sp-40: 40px;
+
+  --radius-sm:  12px;
+  --radius-md:  20px;
+  --radius-lg:  24px;
+  --radius-pill: 999px;
+
+  --font-main: 'Inter', 'SF Pro Display', 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.2s var(--ease-out);
+  --transition-med:  0.3s var(--ease-out);
+}
+
+/* --- Widget shell --- */
+.myelec-tesla {
+  font-family: var(--font-main);
+  background: var(--bg-pure);
+  color: var(--text-primary);
+  line-height: 1.4;
+  width: 100%;
+  min-height: 400px;
+  padding: var(--sp-24) var(--sp-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Ambient glow --- */
+.myelec-tesla.period-hc {
+  background: radial-gradient(ellipse at 50% 30%, rgba(0, 212, 255, 0.03) 0%, var(--bg-pure) 70%);
+}
+.myelec-tesla.period-hp {
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 149, 0, 0.03) 0%, var(--bg-pure) 70%);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.myelec-tesla .mt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-8) var(--sp-4);
+}
+
+.myelec-tesla .mt-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+}
+
+.myelec-tesla .mt-logo {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--hc-color), var(--hp-color));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 800; color: var(--bg-pure);
+}
+
+.myelec-tesla .mt-header-title {
+  font-size: 1rem; font-weight: 700; color: var(--text-primary);
+}
+
+.myelec-tesla .mt-header-subtitle {
+  font-size: 0.75rem; color: var(--text-tertiary); font-weight: 500; margin-top: 1px;
+}
+
+.myelec-tesla .mt-header-right {
+  display: flex; align-items: center; gap: var(--sp-24);
+}
+
+/* Period pill */
+.myelec-tesla .mt-pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-12);
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  border: 1px solid; background: transparent;
+  transition: var(--transition-med);
+}
+
+.myelec-tesla .mt-pill.hc {
+  color: var(--hc-color);
+  border-color: var(--hc-pill-border);
+  background: var(--hc-pill-bg);
+}
+
+.myelec-tesla .mt-pill.hp {
+  color: var(--hp-color);
+  border-color: var(--hp-pill-border);
+  background: var(--hp-pill-bg);
+}
+
+/* Live indicator */
+.myelec-tesla .mt-live {
+  display: flex; align-items: center; gap: var(--sp-8);
+  font-size: 0.75rem; color: var(--text-ghost); font-weight: 500;
+}
+
+.myelec-tesla .mt-live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--success);
+  animation: mt-pulse 2.5s infinite ease-in-out;
+}
+
+@keyframes mt-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+  50% { opacity: 0.5; box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); }
+}
+
+.myelec-tesla .mt-clock {
+  font-family: var(--font-mono);
+  font-size: 0.85rem; font-weight: 500;
+  color: var(--text-ghost); letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   ISLAND — Floating, no borders, glow only
+   ============================================================ */
+.myelec-tesla .mt-island {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-24);
+  position: relative;
+  transition: var(--transition-med);
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+}
+
+.myelec-tesla .mt-island.glow-hc {
+  box-shadow: 0 0 40px var(--hc-glow), 0 0 80px rgba(0, 212, 255, 0.05);
+}
+
+.myelec-tesla .mt-island.glow-hp {
+  box-shadow: 0 0 40px var(--hp-glow), 0 0 80px rgba(255, 149, 0, 0.05);
+}
+
+.myelec-tesla .mt-island.glow-success {
+  box-shadow: 0 0 30px var(--success-glow);
+}
+
+.myelec-tesla .mt-island.glow-danger {
+  box-shadow: 0 0 30px var(--danger-glow);
+}
+
+.myelec-tesla .mt-island.glow-subtle {
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   METRICS
+   ============================================================ */
+.myelec-tesla .mt-label {
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-tertiary); margin-bottom: var(--sp-8);
+}
+
+.myelec-tesla .mt-value {
+  font-family: var(--font-main);
+  font-size: 2.5rem; font-weight: 800;
+  line-height: 1; letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.myelec-tesla .mt-value .mt-unit {
+  font-size: 0.38em; font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: var(--sp-4); letter-spacing: 0;
+}
+
+.myelec-tesla .mt-value.sm { font-size: 1.8rem; }
+
+.myelec-tesla .mt-hero {
+  font-family: var(--font-main);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: -0.04em; text-align: center;
+  transition: color var(--transition-med);
+}
+
+.myelec-tesla .mt-hero .mt-unit {
+  font-size: 0.25em; font-weight: 500;
+  color: var(--text-secondary); letter-spacing: 0;
+  margin-left: var(--sp-4); vertical-align: middle;
+}
+
+.myelec-tesla .mt-hero.color-hc { color: var(--hc-color); }
+.myelec-tesla .mt-hero.color-hp { color: var(--hp-color); }
+
+.myelec-tesla .mt-sub {
+  font-size: 0.8rem; color: var(--text-ghost);
+  margin-top: var(--sp-8); font-weight: 400;
+}
+
+.myelec-tesla .mt-details {
+  display: flex; gap: var(--sp-24);
+  margin-top: var(--sp-16); padding-top: var(--sp-12);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.myelec-tesla .mt-detail-item {
+  display: flex; flex-direction: column; gap: var(--sp-2);
+}
+
+.myelec-tesla .mt-detail-label {
+  font-size: 0.6rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-ghost);
+}
+
+.myelec-tesla .mt-detail-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem; font-weight: 600; color: var(--text-primary);
+}
+
+/* ============================================================
+   GAUGE
+   ============================================================ */
+.myelec-tesla .mt-gauge {
+  width: 100%; height: 4px;
+  background: var(--bg-elevated);
+  border-radius: 2px; overflow: hidden;
+  margin-top: var(--sp-12);
+}
+
+.myelec-tesla .mt-gauge-fill {
+  height: 100%; border-radius: 2px;
+  transition: width 0.8s var(--ease-out);
+}
+
+.myelec-tesla .mt-gauge-fill.hc { background: var(--hc-color); }
+.myelec-tesla .mt-gauge-fill.hp { background: var(--hp-color); }
+.myelec-tesla .mt-gauge-fill.mixed {
+  background: linear-gradient(90deg, var(--hc-color), var(--hp-color));
+}
+
+/* ============================================================
+   DONUT SVG
+   ============================================================ */
+.myelec-tesla .mt-donut-wrap {
+  position: relative; display: flex;
+  align-items: center; justify-content: center;
+}
+
+.myelec-tesla .mt-donut-svg { transform: rotate(-90deg); }
+
+.myelec-tesla .mt-donut-track {
+  fill: none; stroke: var(--bg-elevated); stroke-width: 7;
+}
+
+.myelec-tesla .mt-donut-fill-hc {
+  fill: none; stroke: var(--hc-color); stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s var(--ease-out);
+  filter: drop-shadow(0 0 6px var(--hc-glow));
+}
+
+.myelec-tesla .mt-donut-fill-hp {
+  fill: none; stroke: var(--hp-color); stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s var(--ease-out);
+  filter: drop-shadow(0 0 6px var(--hp-glow));
+}
+
+.myelec-tesla .mt-donut-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); text-align: center;
+}
+
+.myelec-tesla .mt-donut-value {
+  font-family: var(--font-main);
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--text-primary); line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.myelec-tesla .mt-donut-unit {
+  font-size: 0.65rem; color: var(--text-tertiary);
+  font-weight: 500; margin-top: var(--sp-2);
+}
+
+.myelec-tesla .mt-donut-legend {
+  display: flex; gap: var(--sp-24); font-size: 0.7rem;
+}
+
+.myelec-tesla .mt-legend-item {
+  display: flex; align-items: center; gap: var(--sp-4);
+}
+
+.myelec-tesla .mt-legend-dot {
+  width: 6px; height: 6px; border-radius: 2px;
+}
+
+/* ============================================================
+   BAR CHART
+   ============================================================ */
+.myelec-tesla .mt-chart-header {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: var(--sp-4);
+}
+
+.myelec-tesla .mt-chart-title {
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.myelec-tesla .mt-chart-legend {
+  display: flex; gap: var(--sp-16);
+  font-size: 0.65rem; color: var(--text-ghost);
+}
+
+.myelec-tesla .mt-bar-chart {
+  display: flex; align-items: flex-end;
+  gap: 3px; height: 120px; width: 100%;
+  padding-bottom: var(--sp-16);
+}
+
+.myelec-tesla .mt-bar-group {
+  flex: 1; display: flex;
+  flex-direction: column; align-items: center;
+  gap: 2px; height: 100%;
+  justify-content: flex-end;
+}
+
+.myelec-tesla .mt-bar-stack {
+  width: 100%; display: flex;
+  flex-direction: column-reverse;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden; min-height: 2px;
+}
+
+.myelec-tesla .mt-bar-stack .bar-hc { background: var(--hc-color); opacity: 0.7; }
+.myelec-tesla .mt-bar-stack .bar-hp { background: var(--hp-color); opacity: 0.7; }
+
+.myelec-tesla .mt-bar-group.current-hour .mt-bar-stack {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+}
+.myelec-tesla .mt-bar-group.current-hour .mt-bar-stack .bar-hc,
+.myelec-tesla .mt-bar-group.current-hour .mt-bar-stack .bar-hp {
+  opacity: 1;
+}
+
+.myelec-tesla .mt-bar-label {
+  font-size: 0.55rem; color: var(--text-ghost);
+  white-space: nowrap; margin-top: var(--sp-4);
+}
+.myelec-tesla .mt-bar-group.current-hour .mt-bar-label {
+  color: var(--text-secondary); font-weight: 600;
+}
+
+/* ============================================================
+   ZONE HC/HP
+   ============================================================ */
+.myelec-tesla .mt-zone {
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+  padding: var(--sp-32) var(--sp-24); gap: var(--sp-12);
+}
+
+.myelec-tesla .mt-zone-value {
+  font-family: var(--font-main);
+  font-size: 2.8rem; font-weight: 800;
+  line-height: 1; letter-spacing: -0.03em;
+}
+
+.myelec-tesla .mt-zone-value .mt-unit {
+  font-size: 0.35em; font-weight: 500;
+  color: var(--text-secondary); letter-spacing: 0;
+}
+
+.myelec-tesla .mt-zone-label {
+  font-size: 0.65rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+
+.myelec-tesla .mt-zone-pct {
+  font-family: var(--font-main);
+  font-size: 1.4rem; font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.myelec-tesla .mt-zone-gauge {
+  width: 100%; height: 3px;
+  background: var(--bg-elevated);
+  border-radius: 2px; overflow: hidden;
+  margin-top: var(--sp-8);
+}
+
+.myelec-tesla .mt-zone-gauge-fill {
+  height: 100%; border-radius: 2px;
+  transition: width 1s var(--ease-out);
+}
+
+/* ============================================================
+   GRID LAYOUTS
+   ============================================================ */
+.myelec-tesla .mt-row {
+  display: grid; gap: var(--sp-24); align-items: stretch;
+}
+
+.myelec-tesla .mt-row-top { grid-template-columns: 1.2fr 1fr; }
+.myelec-tesla .mt-row-mid { grid-template-columns: 1fr auto 1fr; align-items: center; }
+.myelec-tesla .mt-row-bot { grid-template-columns: 1fr 1fr; }
+
+.myelec-tesla .mt-body {
+  display: flex; flex-direction: column;
+  gap: var(--sp-24); flex: 1;
+}
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+.myelec-tesla .mt-status {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-8) var(--sp-4);
+  font-size: 0.7rem; color: var(--text-ghost); font-weight: 400;
+}
+
+.myelec-tesla .mt-status-left {
+  display: flex; align-items: center; gap: var(--sp-8);
+}
+
+.myelec-tesla .mt-status-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+}
+
+.myelec-tesla .mt-status-dot.ok { background: var(--success); }
+.myelec-tesla .mt-status-dot.warn {
+  background: var(--danger);
+  animation: mt-pulse 1.2s infinite;
+}
+
+/* ============================================================
+   ALERT
+   ============================================================ */
+.myelec-tesla .mt-alert {
+  display: flex; align-items: center;
+  gap: var(--sp-12); padding: var(--sp-16) var(--sp-20);
+}
+
+.myelec-tesla .mt-alert-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+
+.myelec-tesla .mt-alert-dot.ok {
+  background: var(--success);
+  box-shadow: 0 0 12px var(--success-glow);
+}
+
+.myelec-tesla .mt-alert-dot.warn {
+  background: var(--danger);
+  box-shadow: 0 0 12px var(--danger-glow);
+  animation: mt-pulse 1.2s infinite;
+}
+
+.myelec-tesla .mt-alert-text {
+  font-size: 0.8rem; font-weight: 600;
+}
+
+.myelec-tesla .mt-alert-sub {
+  font-size: 0.7rem; color: var(--text-ghost); margin-top: 2px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.myelec-tesla .text-hc { color: var(--hc-color); }
+.myelec-tesla .text-hp { color: var(--hp-color); }
+.myelec-tesla .text-success { color: var(--success); }
+.myelec-tesla .text-danger { color: var(--danger); }
+.myelec-tesla .text-secondary { color: var(--text-secondary); }
+.myelec-tesla .text-ghost { color: var(--text-ghost); }
+.myelec-tesla .font-mono { font-family: var(--font-mono); }
+
+/* Counter animation */
+@keyframes mt-counter-roll {
+  0% { transform: translateY(100%); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.myelec-tesla .mt-animate {
+  animation: mt-counter-roll 0.6s var(--ease-out);
+}

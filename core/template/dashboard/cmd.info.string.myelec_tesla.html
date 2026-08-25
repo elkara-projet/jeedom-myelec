@@ -1,0 +1,50 @@
+<template>
+<h3>{{Widget Tesla MyElec — Texte}}</h3>
+<p>{{Affiche une valeur texte avec le style Tesla.}}</p>
+<p>{{Parametres optionnels widget :}}</p>
+<ul>
+<li><b>title</b> : Titre personalise.</li>
+<li><b>theme</b> : hc, hp, success, danger, white. Defaut : white.</li>
+<li><b>icon</b> : classe FontAwesome.</li>
+</ul>
+</template>
+<div class="myelec-tesla-cmd" data-cmd_id="#id#" data-cmd_uid="#uid#" id="cmd#id#" data-theme="white" data-title="#title#" data-icon="#icon#" style="font-family:'Inter','SF Pro Display',system-ui,sans-serif;background:#000;color:#fff;border-radius:20px;padding:20px 24px;min-width:160px;text-align:center;position:relative;overflow:hidden;">
+  <div class="myelec-tesla-bg" style="position:absolute;inset:0;pointer-events:none;transition:background 0.5s;"></div>
+  <div class="myelec-tesla-label" style="font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#444;margin-bottom:8px;#hide_name#">
+    <span class="myelec-tesla-icon" style="margin-right:4px;display:none;"></span>
+    <span class="myelec-tesla-title"></span>
+  </div>
+  <div class="myelec-tesla-value" style="font-size:1.2rem;font-weight:700;line-height:1.3;color:#fff;">
+    <span data-role="value">#state#</span>
+  </div>
+</div>
+<style>
+.myelec-tesla-cmd *{box-sizing:border-box;}
+</style>
+<script>
+(function(){
+  var root = document.getElementById('cmd#id#');
+  if(!root) return;
+  var themes = {
+    hc:{color:'#00d4ff',glow:'rgba(0,212,255,0.15)',bg:'radial-gradient(ellipse at 50% 30%,rgba(0,212,255,0.04),transparent 70%)'},
+    hp:{color:'#ff9500',glow:'rgba(255,149,0,0.15)',bg:'radial-gradient(ellipse at 50% 30%,rgba(255,149,0,0.04),transparent 70%)'},
+    success:{color:'#00ff88',glow:'rgba(0,255,136,0.15)',bg:'radial-gradient(ellipse at 50% 30%,rgba(0,255,136,0.04),transparent 70%)'},
+    danger:{color:'#ff3b30',glow:'rgba(255,59,48,0.15)',bg:'radial-gradient(ellipse at 50% 30%,rgba(255,59,48,0.04),transparent 70%)'},
+    white:{color:'#ffffff',glow:'rgba(255,255,255,0.08)',bg:'none'}
+  };
+  var themeKey = root.getAttribute('data-theme')||'white';
+  if(!themes[themeKey]) themeKey='white';
+  var t = themes[themeKey];
+  var bg = root.querySelector('.myelec-tesla-bg');
+  if(bg) bg.style.background=t.bg;
+  root.style.boxShadow='0 0 40px '+t.glow;
+  var v = root.querySelector('[data-role="value"]');
+  if(v) v.style.color=t.color;
+  var titleEl = root.querySelector('.myelec-tesla-title');
+  var customTitle = root.getAttribute('data-title');
+  if(titleEl) titleEl.textContent=(customTitle&&customTitle!=='')?customTitle:'#name_display#';
+  var iconEl = root.querySelector('.myelec-tesla-icon');
+  var iconVal = root.getAttribute('data-icon');
+  if(iconEl&&iconVal&&iconVal!==''){iconEl.className='myelec-tesla-icon fas '+iconVal;iconEl.style.display='inline';}
+})();
+</script>

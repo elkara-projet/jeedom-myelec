@@ -1,0 +1,76 @@
+<div class="cmd cmd-widget" data-cmd_id="#id#" data-cmd_uid="#uid#" id="cmd#id#" style="background:#000;color:#fff;border-radius:12px;padding:10px 14px;width:100%;max-width:180px;font-family:system-ui,sans-serif;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 20px rgba(255,255,255,0.05);">
+  <div style="font-size:0.55rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#444;margin-bottom:6px;#hide_name#">#name_display#</div>
+  <div style="position:relative;width:100px;height:100px;margin:0 auto;">
+    <svg width="100" height="100" viewBox="0 0 100 100" style="transform:rotate(-90deg);">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#111" stroke-width="7"/>
+      <circle id="ringhp#id#" cx="50" cy="50" r="42" fill="none" stroke="#ff9500" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+      <circle id="ringhc#id#" cx="50" cy="50" r="42" fill="none" stroke="#00d4ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+    </svg>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+      <div style="font-size:1rem;font-weight:800;" id="val#id#">--</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:12px;margin-top:6px;">
+    <div style="display:flex;align-items:center;gap:4px;">
+      <div style="width:6px;height:6px;border-radius:2px;background:#00d4ff;"></div>
+      <span style="font-size:0.45rem;color:#666;" id="lblhc#id#">HC</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <div style="width:6px;height:6px;border-radius:2px;background:#ff9500;"></div>
+      <span style="font-size:0.45rem;color:#666;" id="lblhp#id#">HP</span>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var C=2*Math.PI*42;
+  var hcCmdId='#param_hc_cmd_id#';
+  var hpCmdId='#param_hp_cmd_id#';
+  var hasCustomCmds=(hcCmdId.indexOf('param_')===-1&&hpCmdId.indexOf('param_')===-1);
+  function getCmdVal(cid){
+    if(!hasCustomCmds)return null;
+    var el=document.getElementById('cmd'+cid);
+    if(!el)return null;
+    var txt=el.textContent||el.innerText||'';
+    var v=parseFloat(txt.replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,''));
+    return isNaN(v)?0:v;
+  }
+  function render(){
+    var hc=0,hp=0;
+    if(hasCustomCmds){
+      hc=getCmdVal(hcCmdId)||0;
+      hp=getCmdVal(hpCmdId)||0;
+    }
+    if(!hasCustomCmds||(hc<=0&&hp<=0)){
+      hc=parseFloat('#state#'.replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,''))||0;
+    }
+    var unite='#unite#';
+    var isKw=unite.toLowerCase().indexOf('kw')>=0;
+    if(isKw){hc=hc*1000;hp=hp*1000;}
+    var total=hc+hp;
+    var pctHc=total>0?(hc/total)*100:0;
+    var pctHp=total>0?(hp/total)*100:0;
+    var ringHc=document.getElementById('ringhc#id#');
+    var ringHp=document.getElementById('ringhp#id#');
+    if(ringHp)ringHp.style.strokeDashoffset=C*(1-pctHp/100);
+    if(ringHc)ringHc.style.strokeDashoffset=C*(1-(pctHp+pctHc)/100);
+    var val=document.getElementById('val#id#');
+    var displayTotal=total;
+    if(isKw)displayTotal=total/1000;
+    if(val)val.textContent=displayTotal.toFixed(1)+'kWh';
+    var lblHc=document.getElementById('lblhc#id#');
+    var lblHp=document.getElementById('lblhp#id#');
+    if(lblHc)lblHc.textContent='HC '+Math.round(pctHc)+'%';
+    if(lblHp)lblHp.textContent='HP '+Math.round(pctHp)+'%';
+  }
+  render();
+  if(!hasCustomCmds)return;
+  var tries=0;
+  var iv=setInterval(function(){
+    var hc=getCmdVal(hcCmdId)||0;
+    var hp=getCmdVal(hpCmdId)||0;
+    if((hc>0||hp>0)||tries>=20){clearInterval(iv);render();}
+    tries++;
+  },300);
+})();
+</script>

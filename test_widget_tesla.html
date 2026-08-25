@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyElec Tesla Widget — Test</title>
+  <link rel="stylesheet" href="C:\IA\Projects\myelec\desktop\css\myelec_tesla.css">
+  <style>
+    body { background: #000; margin: 0; padding: 40px; display: flex; justify-content: center; }
+    .test-wrap { width: 900px; }
+  </style>
+</head>
+<body>
+<div class="test-wrap">
+
+<div class="eqLogic-widget" data-eqLogic_id="999" data-eqLogic_uid="test" data-version="dashboard" style="width:100%;min-height:400px;">
+<div class="myelec-tesla period-hc" id="myelec-tesla-999">
+
+  <header class="mt-header">
+    <div class="mt-header-left">
+      <div class="mt-logo">E</div>
+      <div>
+        <div class="mt-header-title">MyElec</div>
+        <div class="mt-header-subtitle">Compteur Linky</div>
+      </div>
+    </div>
+    <div class="mt-header-right">
+      <span class="mt-pill hc" id="mt-pill-999">HC</span>
+      <div class="mt-live"><span class="mt-live-dot"></span><span>Live</span></div>
+      <span class="mt-clock" id="mt-clock-999">14:32</span>
+    </div>
+  </header>
+
+  <div class="mt-body">
+
+    <div class="mt-row mt-row-top">
+      <div class="mt-island glow-hc" id="mt-power-999">
+        <div class="mt-label">Puissance instantanee</div>
+        <div class="mt-hero color-hc" id="mt-puissance-999">2 847<span class="mt-unit">W</span></div>
+        <div class="mt-sub">13 A &middot; 20 A souscrit</div>
+        <div class="mt-gauge" style="max-width:300px;margin-top:var(--sp-16);">
+          <div class="mt-gauge-fill mixed" id="mt-gauge-power-999" style="width:31%"></div>
+        </div>
+      </div>
+
+      <div class="mt-island glow-subtle">
+        <div>
+          <div class="mt-label">Consommation aujourd'hui</div>
+          <div class="mt-value" id="mt-conso-999" style="margin-top:var(--sp-8);">8,42<span class="mt-unit">kWh</span></div>
+        </div>
+        <div class="mt-details">
+          <div class="mt-detail-item"><span class="mt-detail-label">HC</span><span class="mt-detail-value text-hc" id="mt-hc-999">4,85</span></div>
+          <div class="mt-detail-item"><span class="mt-detail-label">HP</span><span class="mt-detail-value text-hp" id="mt-hp-999">3,57</span></div>
+          <div class="mt-detail-item"><span class="mt-detail-label">Cout</span><span class="mt-detail-value" id="mt-cout-999">1,24 <span style="font-size:0.75em;color:var(--text-secondary)">EUR</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-row mt-row-mid">
+      <div class="mt-island mt-zone glow-hc" id="mt-zone-hc-999">
+        <div class="mt-zone-label">Heures Creuses</div>
+        <div class="mt-zone-value text-hc" id="mt-zone-hc-val-999">4,85<span class="mt-unit"> kWh</span></div>
+        <div class="mt-zone-pct text-hc" id="mt-zone-hc-pct-999">58%</div>
+        <div class="mt-zone-gauge"><div class="mt-zone-gauge-fill" id="mt-zone-hc-bar-999" style="width:58%;background:var(--hc-color);"></div></div>
+        <div class="mt-details" style="justify-content:center;">
+          <div class="mt-detail-item"><span class="mt-detail-label">Cout</span><span class="mt-detail-value text-hc" style="font-size:0.8rem;" id="mt-cout-hc-999">0,40 EUR</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:var(--sp-16);padding:0 var(--sp-8);">
+        <div class="mt-donut-wrap" style="width:170px;height:170px;">
+          <svg class="mt-donut-svg" width="170" height="170" viewBox="0 0 170 170">
+            <circle class="mt-donut-track" cx="85" cy="85" r="72" />
+            <circle class="mt-donut-fill-hc" id="mt-donut-hc-999" cx="85" cy="85" r="72"
+              stroke-dasharray="452.4" stroke-dashoffset="190.0" />
+            <circle class="mt-donut-fill-hp" id="mt-donut-hp-999" cx="85" cy="85" r="72"
+              stroke-dasharray="452.4" stroke-dashoffset="262.4"
+              style="transform:rotate(180deg);transform-origin:center;" />
+          </svg>
+          <div class="mt-donut-center">
+            <div class="mt-donut-value" id="mt-donut-total-999">8,42</div>
+            <div class="mt-donut-unit">kWh total</div>
+          </div>
+        </div>
+        <div class="mt-donut-legend">
+          <div class="mt-legend-item"><span class="mt-legend-dot" style="background:var(--hc-color);"></span><span class="text-hc font-mono" style="font-weight:600;">58%</span><span class="text-ghost">HC</span></div>
+          <div class="mt-legend-item"><span class="mt-legend-dot" style="background:var(--hp-color);"></span><span class="text-hp font-mono" style="font-weight:600;">42%</span><span class="text-ghost">HP</span></div>
+        </div>
+      </div>
+
+      <div class="mt-island mt-zone glow-hp" id="mt-zone-hp-999">
+        <div class="mt-zone-label">Heures Pleines</div>
+        <div class="mt-zone-value text-hp" id="mt-zone-hp-val-999">3,57<span class="mt-unit"> kWh</span></div>
+        <div class="mt-zone-pct text-hp" id="mt-zone-hp-pct-999">42%</div>
+        <div class="mt-zone-gauge"><div class="mt-zone-gauge-fill" id="mt-zone-hp-bar-999" style="width:42%;background:var(--hp-color);"></div></div>
+        <div class="mt-details" style="justify-content:center;">
+          <div class="mt-detail-item"><span class="mt-detail-label">Cout</span><span class="mt-detail-value text-hp" style="font-size:0.8rem;" id="mt-cout-hp-999">0,84 EUR</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-island glow-subtle" style="padding:var(--sp-20) var(--sp-24);">
+      <div class="mt-chart-header">
+        <span class="mt-chart-title">Consommation par heure</span>
+        <div class="mt-chart-legend">
+          <div class="mt-legend-item"><span class="mt-legend-dot" style="background:var(--hc-color);"></span> HC</div>
+          <div class="mt-legend-item"><span class="mt-legend-dot" style="background:var(--hp-color);"></span> HP</div>
+        </div>
+      </div>
+      <div class="mt-bar-chart" id="mt-chart-999"></div>
+    </div>
+
+    <div class="mt-row mt-row-bot">
+      <div class="mt-island glow-subtle" style="padding:var(--sp-16) var(--sp-20);">
+        <div class="mt-label">Hier</div>
+        <div class="mt-value sm" style="margin-top:var(--sp-4);"><span style="color:var(--text-secondary);">11,38</span><span class="mt-unit">kWh</span></div>
+        <div class="mt-details" style="margin-top:var(--sp-8);padding-top:var(--sp-8);">
+          <div class="mt-detail-item"><span class="mt-detail-label">Cout mois</span><span class="mt-detail-value" style="font-size:0.8rem;color:var(--text-secondary);">42,15 EUR</span></div>
+        </div>
+      </div>
+
+      <div class="mt-island glow-success mt-alert" id="mt-alert-999">
+        <div class="mt-alert-dot ok"></div>
+        <div>
+          <div class="mt-alert-text text-success">Systeme OK</div>
+          <div class="mt-alert-sub">Daemon: running</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="mt-status">
+    <div class="mt-status-left"><span class="mt-status-dot ok"></span><span>Systeme OK</span></div>
+    <span>Maj: <span class="font-mono">19/08 14:30</span></span>
+    <span>MyElec v1.0</span>
+  </footer>
+
+</div>
+</div>
+
+</div>
+
+<script>
+(function() {
+  var eqId = '999';
+  var chart = document.getElementById('mt-chart-' + eqId);
+  if (!chart) return;
+  var currentHour = 14;
+  var hcHours = [0,1,2,3,4,5,9,10,11,14,15,16,20,21,22,23];
+  var fakeData = [0.3,0.2,0.15,0.1,0.1,0.08,0.12,0.25,0.45,0.6,0.55,0.5,0.35,0.4,0.7,0.65,0.5,0.55,0.45,0.4,0.35,0.3,0.25,0.2];
+  for (var h = 0; h < 24; h++) {
+    var g = document.createElement('div');
+    g.className = 'mt-bar-group' + (h === currentHour ? ' current-hour' : '');
+    var s = document.createElement('div');
+    s.className = 'mt-bar-stack';
+    s.style.height = (fakeData[h] * 100) + '%';
+    var b = document.createElement('div');
+    b.className = hcHours.indexOf(h) >= 0 ? 'bar-hc' : 'bar-hp';
+    b.style.height = '100%';
+    s.appendChild(b);
+    var l = document.createElement('span');
+    l.className = 'mt-bar-label';
+    l.textContent = h + 'h';
+    g.appendChild(s);
+    g.appendChild(l);
+    chart.appendChild(g);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<div class="cmd cmd-widget" data-cmd_id="#id#" data-cmd_uid="#uid#" id="cmd#id#" style="background:#000;color:#fff;border-radius:10px;padding:8px 12px;width:100%;max-width:240px;font-family:system-ui,sans-serif;position:relative;overflow:hidden;box-shadow:0 0 15px rgba(255,255,255,0.05);">
+  <div style="font-size:0.5rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#444;margin-bottom:4px;#hide_name#">#name_display#</div>
+  <div id="bars#id#" style="display:flex;align-items:flex-end;gap:1px;height:45px;width:100%;"></div>
+</div>
+<script>
+(function(){var c=document.getElementById('bars#id#');if(!c)return;var hc=[0,1,2,3,4,5,9,10,11,14,15,16,20,21,22,23];var ch=new Date().getHours();var v=parseFloat('#state#'.replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,''));if(isNaN(v))v=10;for(var h=0;h<24;h++){var b=document.createElement('div');b.style.cssText='flex:1;border-radius:1px 1px 0 0;min-height:1px;';var hv=h===ch?v:v*(0.3+Math.random()*0.7);b.style.height=Math.max(2,(hv/v)*100)+'%';b.style.background=hc.indexOf(h)>=0?'#00d4ff':'#ff9500';b.style.opacity=h===ch?'1':'0.4';c.appendChild(b);}})();</script>

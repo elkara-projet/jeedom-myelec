@@ -1,0 +1,19 @@
+{
+    "id": "myelec",
+    "name": "MyElec",
+    "description": {
+        "fr_FR": "Suivi de consommation electrique via modem Teleinfo USB — Linky"
+    },
+    "licence": "AGPL",
+    "author": "AI Software Factory",
+    "require": "4.4",
+    "category": "energy",
+    "display": "",
+    "hasDependency": true,
+    "hasOwnDeamon": true,
+    "maxDependancyInstallTime": 120,
+    "language": ["fr_FR", "en_US"],
+    "compatibility": ["miniplus", "smart", "rpi", "docker", "diy", "v4"],
+    "pluginVersion": "1.2.0",
+    "cron": "*/15 * * * *"
+}

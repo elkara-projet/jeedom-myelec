@@ -1,0 +1,336 @@
+<div class="eqLogic-widget" data-eqLogic_id="#ID#" data-eqLogic_uid="#UID#" data-version="dashboard" style="width:100%;min-height:400px;">
+<div class="myelec-tesla" id="myelec-tesla-#ID#">
+
+  <!-- HEADER -->
+  <header class="mt-header">
+    <div class="mt-header-left">
+      <div class="mt-logo">E</div>
+      <div>
+        <div class="mt-header-title">MyElec</div>
+        <div class="mt-header-subtitle">#eqLogic_name#</div>
+      </div>
+    </div>
+    <div class="mt-header-right">
+      <span class="mt-pill hc" id="mt-pill-#ID#">HC</span>
+      <div class="mt-live">
+        <span class="mt-live-dot"></span>
+        <span>Live</span>
+      </div>
+      <span class="mt-clock" id="mt-clock-#ID#">--:--</span>
+    </div>
+  </header>
+
+  <div class="mt-body">
+
+    <!-- TOP ROW: Hero power + daily -->
+    <div class="mt-row mt-row-top">
+      <div class="mt-island glow-hc" id="mt-power-#ID#">
+        <div class="mt-label">Puissance instantanee</div>
+        <div class="mt-hero" id="mt-puissance-#ID#">
+          #power_w#<span class="mt-unit">W</span>
+        </div>
+        <div class="mt-sub"><span id="mt-iinst-#ID#">#iinst#</span> A &middot; <span id="mt-isousc-#ID#">#isousc#</span> A souscrit</div>
+        <div class="mt-gauge" style="max-width:300px;margin-top:var(--sp-16);">
+          <div class="mt-gauge-fill mixed" id="mt-gauge-power-#ID#" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="mt-island glow-subtle">
+        <div>
+          <div class="mt-label">Consommation aujourd'hui</div>
+          <div class="mt-value" id="mt-conso-#ID#" style="margin-top:var(--sp-8);">
+            #consommation_jour#<span class="mt-unit">kWh</span>
+          </div>
+        </div>
+        <div class="mt-details">
+          <div class="mt-detail-item">
+            <span class="mt-detail-label">HC</span>
+            <span class="mt-detail-value text-hc" id="mt-hc-#ID#">#hchc#</span>
+          </div>
+          <div class="mt-detail-item">
+            <span class="mt-detail-label">HP</span>
+            <span class="mt-detail-value text-hp" id="mt-hp-#ID#">#hchp#</span>
+          </div>
+          <div class="mt-detail-item">
+            <span class="mt-detail-label">Cout</span>
+            <span class="mt-detail-value" id="mt-cout-#ID#">#cout_mois# <span style="font-size:0.75em;color:var(--text-secondary)">EUR</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MID ROW: HC / HP split + donut -->
+    <div class="mt-row mt-row-mid">
+      <div class="mt-island mt-zone glow-hc" id="mt-zone-hc-#ID#">
+        <div class="mt-zone-label">Heures Creuses</div>
+        <div class="mt-zone-value text-hc" id="mt-zone-hc-val-#ID#">#conso_hc_jour#<span class="mt-unit"> kWh</span></div>
+        <div class="mt-zone-pct text-hc" id="mt-zone-hc-pct-#ID#">--%</div>
+        <div class="mt-zone-gauge">
+          <div class="mt-zone-gauge-fill" id="mt-zone-hc-bar-#ID#" style="width:0%;background:var(--hc-color);"></div>
+        </div>
+        <div class="mt-details" style="justify-content:center;">
+          <div class="mt-detail-item">
+            <span class="mt-detail-label">Cout</span>
+            <span class="mt-detail-value text-hc" style="font-size:0.8rem;" id="mt-cout-hc-#ID#">-- EUR</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:var(--sp-16);padding:0 var(--sp-8);">
+        <div class="mt-donut-wrap" style="width:170px;height:170px;">
+          <svg class="mt-donut-svg" width="170" height="170" viewBox="0 0 170 170">
+            <circle class="mt-donut-track" cx="85" cy="85" r="72" />
+            <circle class="mt-donut-fill-hc" id="mt-donut-hc-#ID#" cx="85" cy="85" r="72"
+              stroke-dasharray="452.4" stroke-dashoffset="452.4" />
+            <circle class="mt-donut-fill-hp" id="mt-donut-hp-#ID#" cx="85" cy="85" r="72"
+              stroke-dasharray="452.4" stroke-dashoffset="452.4"
+              style="transform:rotate(0deg);transform-origin:center;" />
+          </svg>
+          <div class="mt-donut-center">
+            <div class="mt-donut-value" id="mt-donut-total-#ID#">--</div>
+            <div class="mt-donut-unit">kWh total</div>
+          </div>
+        </div>
+        <div class="mt-donut-legend">
+          <div class="mt-legend-item">
+            <span class="mt-legend-dot" style="background:var(--hc-color);"></span>
+            <span class="text-hc font-mono" style="font-weight:600;" id="mt-donut-hc-pct-#ID#">--%</span>
+            <span class="text-ghost">HC</span>
+          </div>
+          <div class="mt-legend-item">
+            <span class="mt-legend-dot" style="background:var(--hp-color);"></span>
+            <span class="text-hp font-mono" style="font-weight:600;" id="mt-donut-hp-pct-#ID#">--%</span>
+            <span class="text-ghost">HP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-island mt-zone glow-hp" id="mt-zone-hp-#ID#">
+        <div class="mt-zone-label">Heures Pleines</div>
+        <div class="mt-zone-value text-hp" id="mt-zone-hp-val-#ID#">#conso_hp_jour#<span class="mt-unit"> kWh</span></div>
+        <div class="mt-zone-pct text-hp" id="mt-zone-hp-pct-#ID#">--%</div>
+        <div class="mt-zone-gauge">
+          <div class="mt-zone-gauge-fill" id="mt-zone-hp-bar-#ID#" style="width:0%;background:var(--hp-color);"></div>
+        </div>
+        <div class="mt-details" style="justify-content:center;">
+          <div class="mt-detail-item">
+            <span class="mt-detail-label">Cout</span>
+            <span class="mt-detail-value text-hp" style="font-size:0.8rem;" id="mt-cout-hp-#ID#">-- EUR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW: Hourly chart -->
+    <div class="mt-island glow-subtle" style="padding:var(--sp-20) var(--sp-24);">
+      <div class="mt-chart-header">
+        <span class="mt-chart-title">Consommation par heure</span>
+        <div class="mt-chart-legend">
+          <div class="mt-legend-item"><span class="mt-legend-dot" style="background:var(--hc-color);"></span> HC</div>
+          <div class="mt-legend-item"><span class="mt-legend-dot" style="background:var(--hp-color);"></span> HP</div>
+        </div>
+      </div>
+      <div class="mt-bar-chart" id="mt-chart-#ID#"></div>
+    </div>
+
+    <!-- BOTTOM INFO: Yesterday + Alert -->
+    <div class="mt-row mt-row-bot">
+      <div class="mt-island glow-subtle" style="padding:var(--sp-16) var(--sp-20);">
+        <div class="mt-label">Hier</div>
+        <div class="mt-value sm" style="margin-top:var(--sp-4);">
+          <span style="color:var(--text-secondary);" id="mt-hier-#ID#">#consommation_hier#</span><span class="mt-unit">kWh</span>
+        </div>
+        <div class="mt-details" style="margin-top:var(--sp-8);padding-top:var(--sp-8);">
+          <div class="mt-detail-item">
+            <span class="mt-detail-label">Cout mois</span>
+            <span class="mt-detail-value" style="font-size:0.8rem;color:var(--text-secondary);" id="mt-cout-mois-#ID#">#cout_mois# EUR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-island glow-success mt-alert" id="mt-alert-#ID#">
+        <div class="mt-alert-dot ok" id="mt-alert-dot-#ID#"></div>
+        <div>
+          <div class="mt-alert-text text-success" id="mt-alert-text-#ID#">Systeme OK</div>
+          <div class="mt-alert-sub" id="mt-alert-sub-#ID#">Daemon: #daemon_status#</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <footer class="mt-status">
+    <div class="mt-status-left">
+      <span class="mt-status-dot ok" id="mt-status-dot-#ID#"></span>
+      <span>Systeme OK</span>
+    </div>
+    <span>Maj: <span class="font-mono" id="mt-maj-#ID#">#last_update#</span></span>
+    <span>MyElec v1.0</span>
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function() {
+  var eqId = '#ID#';
+  var root = document.getElementById('myelec-tesla-' + eqId);
+  if (!root) return;
+
+  /* ---- Clock ---- */
+  function updateClock() {
+    var now = new Date();
+    var h = String(now.getHours()).padStart(2, '0');
+    var m = String(now.getMinutes()).padStart(2, '0');
+    var el = document.getElementById('mt-clock-' + eqId);
+    if (el) el.textContent = h + ':' + m;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  /* ---- Parse value from Jeedom cmd ---- */
+  function parseNum(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var raw = el.textContent.replace(/\s/g, '').replace(',', '.').replace(/[^0-9.\-]/g, '');
+    var v = parseFloat(raw);
+    return isNaN(v) ? 0 : v;
+  }
+
+  /* ---- Update donut + zones ---- */
+  function updateDonut() {
+    var hc = parseNum('mt-hc-' + eqId);
+    var hp = parseNum('mt-hp-' + eqId);
+    var total = hc + hp;
+    if (total <= 0) {
+      setText('mt-donut-total-' + eqId, '--');
+      setText('mt-donut-hc-pct-' + eqId, '0%');
+      setText('mt-donut-hp-pct-' + eqId, '0%');
+      setText('mt-zone-hc-pct-' + eqId, '0%');
+      setText('mt-zone-hp-pct-' + eqId, '0%');
+      return;
+    }
+
+    var hcPct = Math.round((hc / total) * 100);
+    var hpPct = 100 - hcPct;
+
+    var circ = 2 * Math.PI * 72;
+    var hcOffset = circ * (1 - hc / total);
+    var hpOffset = circ * (1 - hp / total);
+
+    var donutHc = document.getElementById('mt-donut-hc-' + eqId);
+    var donutHp = document.getElementById('mt-donut-hp-' + eqId);
+    if (donutHc) {
+      donutHc.setAttribute('stroke-dashoffset', hcOffset);
+      donutHc.style.transform = 'rotate(-90deg)';
+      donutHc.style.transformOrigin = 'center';
+    }
+    if (donutHp) {
+      donutHp.setAttribute('stroke-dashoffset', hpOffset);
+      donutHp.style.transform = 'rotate(' + (hc / total * 360 - 90) + 'deg)';
+      donutHp.style.transformOrigin = 'center';
+    }
+
+    setText('mt-donut-total-' + eqId, total.toFixed(1).replace('.', ','));
+    setText('mt-donut-hc-pct-' + eqId, hcPct + '%');
+    setText('mt-donut-hp-pct-' + eqId, hpPct + '%');
+    setText('mt-zone-hc-pct-' + eqId, hcPct + '%');
+    setText('mt-zone-hp-pct-' + eqId, hpPct + '%');
+
+    var hcBar = document.getElementById('mt-zone-hc-bar-' + eqId);
+    var hpBar = document.getElementById('mt-zone-hp-bar-' + eqId);
+    if (hcBar) hcBar.style.width = hcPct + '%';
+    if (hpBar) hpBar.style.width = hpPct + '%';
+  }
+
+  /* ---- Power gauge ---- */
+  function updatePowerGauge() {
+    var watts = parseNum('mt-puissance-' + eqId);
+    var isousc = parseNum('mt-isousc-' + eqId);
+    var maxW = isousc > 0 ? isousc * 240 * 0.95 : 9200;
+    var pct = Math.min(100, Math.round((watts / maxW) * 100));
+    var bar = document.getElementById('mt-gauge-power-' + eqId);
+    if (bar) bar.style.width = pct + '%';
+  }
+
+  /* ---- Period badge ---- */
+  function updatePeriod() {
+    var ptecEl = document.getElementById('mt-pill-' + eqId);
+    if (!ptecEl) return;
+    var ptec = ptecEl.textContent.trim().toUpperCase();
+    var isHC = ptec.indexOf('HC') >= 0 || ptec === 'HEURES CREUSES';
+    ptecEl.className = 'mt-pill ' + (isHC ? 'hc' : 'hp');
+    ptecEl.textContent = isHC ? 'HC' : 'HP';
+    root.className = root.className.replace(/\bperiod-(hc|hp)\b/g, '');
+    root.classList.add(isHC ? 'period-hc' : 'period-hp');
+
+    var powerIsland = document.getElementById('mt-power-' + eqId);
+    if (powerIsland) {
+      powerIsland.className = powerIsland.className.replace(/\bglow-(hc|hp)\b/g, '');
+      powerIsland.classList.add(isHC ? 'glow-hc' : 'glow-hp');
+    }
+    var hero = document.getElementById('mt-puissance-' + eqId);
+    if (hero) {
+      hero.className = hero.className.replace(/\bcolor-(hc|hp)\b/g, '');
+      hero.classList.add(isHC ? 'color-hc' : 'color-hp');
+    }
+  }
+
+  /* ---- Hourly chart bars ---- */
+  function buildChart() {
+    var chart = document.getElementById('mt-chart-' + eqId);
+    if (!chart || chart.children.length > 0) return;
+    var currentHour = new Date().getHours();
+    var hcHours = [0,1,2,3,4,5,9,10,11,14,15,16,20,21,22,23];
+    for (var h = 0; h < 24; h++) {
+      var g = document.createElement('div');
+      g.className = 'mt-bar-group' + (h === currentHour ? ' current-hour' : '');
+      var s = document.createElement('div');
+      s.className = 'mt-bar-stack';
+      s.style.height = (10 + Math.random() * 60) + '%';
+      var b = document.createElement('div');
+      b.className = hcHours.indexOf(h) >= 0 ? 'bar-hc' : 'bar-hp';
+      b.style.height = '100%';
+      s.appendChild(b);
+      var l = document.createElement('span');
+      l.className = 'mt-bar-label';
+      l.textContent = h + 'h';
+      g.appendChild(s);
+      g.appendChild(l);
+      chart.appendChild(g);
+    }
+  }
+
+  function setText(id, txt) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  }
+
+  /* ---- Init ---- */
+  buildChart();
+  updateDonut();
+  updatePowerGauge();
+  updatePeriod();
+
+  /* ---- Refresh from Jeedom events ---- */
+  if (typeof jeedom !== 'undefined' && jeedom.cmd) {
+    jeedom.cmd.addUpdateFunction(eqId, function(_options) {
+      if (_options.cmd_id && _options.value !== undefined) {
+        var cmdEl = document.querySelector('[data-cmd_id="' + _options.cmd_id + '"]');
+        if (cmdEl) {
+          cmdEl.textContent = _options.value;
+        }
+      }
+      updateDonut();
+      updatePowerGauge();
+      updatePeriod();
+    });
+  }
+
+  /* ---- Animate on load ---- */
+  root.querySelectorAll('.mt-hero, .mt-zone-value, .mt-value').forEach(function(el) {
+    el.classList.add('mt-animate');
+  });
+})();
+</script>

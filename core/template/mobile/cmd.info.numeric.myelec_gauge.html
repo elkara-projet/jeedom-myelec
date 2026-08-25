@@ -1,0 +1,35 @@
+<div class="cmd cmd-widget" data-cmd_id="#id#" data-cmd_uid="#uid#" id="cmd#id#" style="background:#000;color:#fff;border-radius:10px;padding:8px 12px;width:100%;max-width:180px;font-family:system-ui,sans-serif;position:relative;overflow:hidden;box-shadow:0 0 15px rgba(255,255,255,0.05);">
+  <div style="font-size:0.5rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#444;margin-bottom:3px;#hide_name#">#name_display#</div>
+  <div style="font-size:1.1rem;font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff;margin-bottom:5px;">
+    #state#<span style="font-size:0.3em;color:#555;margin-left:2px;">#unite#</span>
+  </div>
+  <div id="gbarwrap#id#" style="height:2px;background:#111;border-radius:1px;overflow:hidden;">
+    <div id="gauge#id#" style="height:100%;border-radius:1px;background:linear-gradient(90deg,#00d4ff,#ff9500);transition:width 0.6s;width:0%;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var r=document.getElementById('cmd#id#');if(!r)return;
+  var g=document.getElementById('gauge#id#');if(!g)return;
+  var w=document.getElementById('gbarwrap#id#');
+  if(w){w.style.display='block';w.style.width='100%';w.style.minWidth='100%';w.style.textAlign='left';}
+  var theme='#theme#';
+  var color='#color#';
+  var isColorSet=(color!=='#color#'&&color!=='');
+  if(isColorSet){g.style.background=color;}
+  else if(theme==='hp'){g.style.background='#ff9500';}
+  else if(theme==='hc'){g.style.background='#00d4ff';}
+  var txt=r.textContent||'';
+  var v=parseFloat(txt.replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,''));
+  if(isNaN(v))v=0;
+  var unite='#unite#';
+  var isKw=unite.toLowerCase().indexOf('kw')>=0;
+  if(isKw)v=v*1000;
+  var mx=parseFloat('#maxValue#');
+  if(isNaN(mx)||mx<=0)mx=100;
+  if(isKw&&mx<1000)mx=mx*1000;
+  if(v>mx)mx=Math.ceil(v*1.2);
+  var pct=Math.min(100,Math.max(0,(v/mx)*100));
+  g.style.width=pct+'%';
+})();
+</script>
